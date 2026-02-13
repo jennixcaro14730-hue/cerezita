@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Love 🍒</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#d9a5a9;
+overflow:hidden;
+position:relative;
+font-family:'Cormorant Garamond', serif;
+}
+
+/* elementos cayendo */
+.falling{
+position:absolute;
+top:-40px;
+font-size:30px;
+animation:fall linear forwards;
+opacity:0.8;
+z-index:0;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.card{
+background:#f6e9e6;
+border:4px solid #b85c6a;
+border-radius:25px;
+padding:45px 30px;
+width:90%;
+max-width:480px;
+text-align:center;
+position:relative;
+z-index:2;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* cerezas esquinas */
+.corner{
+position:absolute;
+font-size:34px;
+}
+
+.top-left{top:10px;left:15px;}
+.top-right{top:10px;right:15px;}
+.bottom-left{bottom:10px;left:15px;}
+.bottom-right{bottom:10px;right:15px;}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:2rem;
+color:#a04452;
+margin-bottom:25px;
+}
+
+p{
+color:#7a3e47;
+font-size:1.2rem;
+}
+
+.buttons{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:25px;
+position:relative;
+}
+
+button{
+padding:15px 30px;
+font-size:1.1rem;
+border-radius:30px;
+border:2px solid #a04452;
+cursor:pointer;
+transition:0.3s ease;
+font-family:'Playfair Display',serif;
+}
+
+#yes{
+background:#b85c6a;
+color:white;
+}
+
+#no{
+background:transparent;
+color:#a04452;
+}
+
+/* pantalla final */
+.final{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.6s ease;
+}
+
+.final.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.final-content{
+background:#f6e9e6;
+border:4px solid #b85c6a;
+border-radius:25px;
+padding:45px 30px;
+max-width:480px;
+width:90%;
+text-align:center;
+transform:scale(0.8);
+opacity:0;
+transition:0.6s ease;
+position:relative;
+}
+
+.final.show .final-content{
+transform:scale(1);
+opacity:1;
+}
+
+.hearts{
+margin-top:20px;
+font-size:28px;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<div class="corner top-left">🍒</div>
+<div class="corner top-right">🍒</div>
+<div class="corner bottom-left">🍒</div>
+<div class="corner bottom-right">🍒</div>
+
+<h1>¿Serías mi San Valentín? 🍒</h1>
+
+<div class="buttons">
+<button id="yes">Sí 💌</button>
+<button id="no">No</button>
+</div>
+</div>
+
+<div class="final" id="final">
+<div class="final-content">
+
+<div class="corner top-left">🍒</div>
+<div class="corner top-right">🍒</div>
+<div class="corner bottom-left">🍒</div>
+<div class="corner bottom-right">🍒</div>
+
+<h1 style="color:#a04452;">Interesante decisión, mi cerecita</h1>
+
+<p style="margin-top:15px;">
+Espero sinceramente que el botón “No”
+no haya sido presionado más de…
+digamos… ¿tres veces?
+</p>
+
+<p style="margin-top:15px;">
+Pero en fin, el sistema ha registrado tu respuesta
+como un “Sí” claro, firme y completamente voluntario.
+</p>
+
+<p style="margin-top:15px;">
+Así que oficialmente quedas asignada
+como mi San Valentín.
+No es una obligación…
+pero tampoco es negociable.
+</p>
+
+<p style="margin-top:20px;">
+Prometo que esta fue una excelente decisión de tu parte.
+</p>
+
+<div class="hearts">❤️ ❤️ ❤️ ❤️ ❤️</div>
+
+</div>
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const final=document.getElementById("final");
+const card=document.querySelector(".card");
+
+let clicks=0;
+
+no.addEventListener("click",()=>{
+clicks++;
+
+yes.style.transform="scale("+(1+clicks*0.15)+")";
+no.style.transform="scale("+(1-clicks*0.1)+")";
+
+no.style.position="relative";
+no.style.left=(Math.random()*20-10)+"px";
+no.style.top=(Math.random()*20-10)+"px";
+});
+
+yes.addEventListener("click",()=>{
+card.style.display="none";   // 👈 esto arregla el problema
+final.classList.add("show");
+});
+
+const items=["🍒","❤️","🎀","✨"];
+
+function fall(){
+const el=document.createElement("div");
+el.classList.add("falling");
+el.innerHTML=items[Math.floor(Math.random()*items.length)];
+el.style.left=Math.random()*100+"vw";
+el.style.animationDuration=(4+Math.random()*3)+"s";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),7000);
+}
+
+setInterval(fall,400);
+</script>
+
+</body>
+</html>
